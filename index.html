@@ -1,0 +1,609 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Hair Studio - Premium Hair Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --blush: #F4C2C2;
+            --cream: #F5F5DC;
+            --charcoal: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--charcoal);
+            background-color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1580136912189-f6b16b6e6fdb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar.scrolled {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+            padding: 0.5rem 0;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gold);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover {
+            background: #b8941f;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background: var(--gold);
+            color: white;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .stylist-card {
+            text-align: center;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .stylist-card:hover {
+            background: var(--cream);
+            border-radius: 10px;
+        }
+        
+        .stylist-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--blush);
+        }
+        
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .pricing-table th, .pricing-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .pricing-table th {
+            background: var(--cream);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+        }
+        
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-table tr:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin: 1.5rem;
+            position: relative;
+        }
+        
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.1);
+            font-family: Georgia, serif;
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px 20px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            border-radius: 10px;
+        }
+        
+        .footer {
+            background: var(--charcoal);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-2xl font-bold" style="font-family: 'Playfair Display', serif;">Luxe Hair Studio</div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#services" class="hover:text-gold transition-colors">Services</a>
+                <a href="#stylists" class="hover:text-gold transition-colors">Stylists</a>
+                <a href="#pricing" class="hover:text-gold transition-colors">Pricing</a>
+                <a href="#testimonials" class="hover:text-gold transition-colors">Testimonials</a>
+                <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden py-4">
+            <a href="#services" class="block py-2 hover:text-gold transition-colors">Services</a>
+            <a href="#stylists" class="block py-2 hover:text-gold transition-colors">Stylists</a>
+            <a href="#pricing" class="block py-2 hover:text-gold transition-colors">Pricing</a>
+            <a href="#testimonials" class="block py-2 hover:text-gold transition-colors">Testimonials</a>
+            <a href="#contact" class="block py-2 hover:text-gold transition-colors">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4">Luxe Hair Studio</h1>
+            <p class="text-xl md:text-2xl mb-8" style="font-weight: 300;">Premium Hair Care Experience</p>
+            <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto">Indulge in our luxurious salon experience where artistry meets elegance. Book your transformation today.</p>
+            <div class="flex flex-col sm:flex-row justify-center">
+                <a href="#booking" class="btn mb-4 sm:mb-0 sm:mr-4">Book Appointment</a>
+                <a href="#services" class="btn btn-outline">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-4xl mb-2">Our Services</h2>
+            <p class="text-center text-xl max-w-2xl mx-auto mb-16" style="font-weight: 300;">Indulge in our range of premium hair care services tailored to your unique style</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1580136912189-f6b16b6e6fdb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Hair Styling" class="service-img">
+                    <div class="p-6">
+                        <h3 class="text-2xl mb-3">Premium Styling</h3>
+                        <p class="mb-4">Our expert stylists create stunning looks tailored to your face shape and personal style using premium products.</p>
+                        <p class="text-gold font-semibold">Starting at $75</p>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card fade-in">
+                    <img src="https://images.unsplash.com/photo-156620965394-e62236eea6f7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Hair Color" class="service-img">
+                    <div class="p-6">
+                        <h3 class="text-2xl mb-3">Color & Highlights</h3>
+                        <p class="mb-4">Transform your look with our premium color services, from subtle highlights to bold fashion colors.</p>
+                        <p class="text-gold font-semibold">Starting at $120</p>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1740&q=80" alt="Hair Treatment" class="service-img">
+                    <div class="p-6">
+                        <h3 class="text-2xl mb-3">Spa Treatments</h3>
+                        <p class="mb-4">Revitalize your hair with our nourishing spa treatments that restore health and shine.</p>
+                        <p class="text-gold font-semibold">Starting at $65</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stylists Section -->
+    <section id="stylists" class="py-20 bg-cream">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-4xl mb-2">Meet Our Stylists</h2>
+            <p class="text-center text-xl max-w-2xl mx-auto mb-16" style="font-weight: 300;">Our team of award-winning stylists brings creativity and expertise to every appointment</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Stylist 1 -->
+                <div class="stylist-card fade-in">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Stylist 1" class="stylist-img">
+                    <h3 class="text-2xl mb-2">Sophia Mitchell</h3>
+                    <p class="text-gold font-medium mb-2">Senior Stylist</p>
+                    <p>Specializes in color correction and luxury treatments. 10+ years of experience working with celebrities and luxury brands.</p>
+                </div>
+                
+                <!-- Stylist 2 -->
+                <div class="stylist-card fade-in">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Stylist 2" class="stylist-img">
+                    <h3 class="text-2xl mb-2">Alexander Reed</h3>
+                    <p class="text-gold font-medium mb-2">Creative Director</p>
+                    <p>Award-winning stylist known for avant-garde cuts and fashion-forward color techniques. Featured in leading style magazines.</p>
+                </div>
+                
+                <!-- Stylist 3 -->
+                <div class="stylist-card fade-in">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Stylist 3" class="stylist-img">
+                    <h3 class="text-2xl mb-2">Olivia Clark</h3>
+                    <p class="text-gold font-medium mb-2">Texture Specialist</p>
+                    <p>Expert in curly hair techniques and natural texture enhancement. Certified in multiple specialty curl methods.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-4xl mb-2">Service Pricing</h2>
+            <p class="text-center text-xl max-w-2xl mx-auto mb-16" style="font-weight: 300;">Transparent pricing with no surprises. All services include a complimentary consultation.</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Price Range</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Women's Haircut & Style</td>
+                            <td>$75 - $150</td>
+                        </tr>
+                        <tr>
+                            <td>Men's Haircut & Style</td>
+                            <td>$45 - $75</td>
+                        </tr>
+                        <tr>
+                            <td>Full Highlights</td>
+                            <td>$120 - $200</td>
+                        </tr>
+                        <tr>
+                            <td>Partial Highlights</td>
+                            <td>$80 - $140</td>
+                        </tr>
+                        <tr>
+                            <td>Single Process Color</td>
+                            <td>$70 - $110</td>
+                        </tr>
+                        <tr>
+                            <td>Double Process Color</td>
+                            <td>$110 - $180</td>
+                        </tr>
+                        <tr>
+                            <td>Keratin Treatment</td>
+                            <td>$200 - $350</td>
+                        </tr>
+                        <tr>
+                            <td>Hair Extensions</td>
+                            <td>From $300</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p class="text-center mt-6 text-lg">Prices vary based on hair length, thickness, and product selection. Contact us for a personalized quote.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-cream">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-4xl mb-2">Client Testimonials</h2>
+            <p class="text-center text-xl max-w-2xl mx-auto mb-16" style="font-weight: 300;">Don't just take our word for it. See what our valued clients have to say.</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="testimonial-card fade-in">
+                    <p class="text-lg mb-6">"I've been coming to Luxe Hair Studio for over three years now, and I wouldn't trust my hair to anyone else. The attention to detail and personalized service is unmatched."</p>
+                    <p class="font-medium">- Emily Carter</p>
+                </div>
+                
+                <div class="testimonial-card fade-in" style="animation-delay: 0.2s">
+                    <p class="text-lg mb-6">"My wedding day was made even more special by the beautiful updo Sophia created for me. It lasted all night and received so many compliments!"</p>
+                    <p class="font-medium">- Jessica Reynolds</p>
+                </div>
+                
+                <div class="testimonial-card fade-in" style="animation-delay: 0.4s">
+                    <p class="text-lg mb-6">"As someone with curly hair, I've struggled to find stylists who understand how to enhance my natural texture. Olivia is a miracle worker!"</p>
+                    <p class="font-medium">- Megan Williams</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-4xl mb-2">Book Your Appointment</h2>
+            <p class="text-center text-xl max-w-2xl mx-auto mb-16" style="font-weight: 300;">Ready to experience the Luxe Hair Studio difference? Fill out the form and we'll contact you to confirm your appointment.</p>
+            
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="tel" placeholder="Your Phone">
+                        <input type="date" placeholder="Preferred Date">
+                        <textarea placeholder="Your Message (Optional)"></textarea>
+                        <button type="submit" class="btn">Book Appointment</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="mb-8">
+                        <h3 class="text-2xl mb-4">Contact Information</h3>
+                        <p class="mb-2"><i class="fas fa-map-marker-alt mr-3 text-gold"></i> 123 Luxury Avenue, Beverly Hills, CA 90210</p>
+                        <p class="mb-2"><i class="fas fa-phone mr-3 text-gold"></i> (555) 123-4567</p>
+                        <p class="mb-2"><i class="fas fa-envelope mr-3 text-gold"></i> info@luxehairstudio.com</p>
+                        <p class="mb-2"><i class="fas fa-clock mr-3 text-gold"></i> Tue-Sun: 9am - 7pm</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl mb-4">Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4" style="font-family: 'Playfair Display', serif;">Luxe Hair Studio</h3>
+                    <p>Providing exceptional hair care experiences with a touch of luxury since 2010.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+                        <li><a href="#stylists" class="hover:text-gold transition-colors">Stylists</a></li>
+                        <li><a href="#pricing" class="hover:text-gold transition-colors">Pricing</a></li>
+                        <li><a href="#contact" class="hover:text-gold transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Newsletter</h3>
+                    <p>Subscribe to receive special offers and styling tips.</p>
+                    <form class="mt-4">
+                        <input type="email" placeholder="Your email" class="py-2 px-4 w-full rounded-l">
+                        <button type="submit" class="bg-gold text-white px-4 py-2 rounded-r">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 Luxe Hair Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Fade In Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
